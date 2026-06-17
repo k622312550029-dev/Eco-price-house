@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHabitat Predictor | Smart & Sustainable House Valuation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation / Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>EcoHabitat</h1>
+                    <span>Predictor</span>
+                </div>
+            </div>
+            
+            <nav class="app-nav">
+                <div class="nav-item active">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>Predictor</span>
+                </div>
+                <div class="nav-item" id="nav-info-btn">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>AI Model Insights</span>
+                </div>
+            </nav>
+            
+            <div class="nav-footer">
+                <p>Live Green. Live Smart.</p>
+                <div class="socials">
+                    <i class="fa-brands fa-github"></i>
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content Grid -->
+        <main class="main-content">
+            <!-- Top Dashboard Stats -->
+            <section class="dashboard-banner">
+                <div class="banner-text">
+                    <h2>AI-Driven Sustainable Property Valuation</h2>
+                    <p>Enter property specifications to calculate instant, accurate valuations powered by scikit-learn machine learning. Our algorithm factors in eco-sustainability, urban distance, and size coordinates to promote green and healthy living.</p>
+                </div>
+                <div class="banner-stat">
+                    <span class="stat-label">Model Accuracy</span>
+                    <span class="stat-value" id="r2-score-badge">--%</span>
+                </div>
+            </section>
+            
+            <div class="dashboard-grid">
+                <!-- Column 1: House Features Input Card -->
+                <section class="card calculator-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-sliders-h"></i>
+                        <h3>Property Parameters</h3>
+                    </div>
+                    <form id="predictor-form" class="predictor-form">
+                        <!-- Algorithm Choice Dropdown -->
+                        <div class="form-group">
+                            <label for="algorithm">
+                                <i class="fa-solid fa-brain green-icon"></i> AI Valuation Model
+                            </label>
+                            <div class="select-container">
+                                <select id="algorithm" name="algorithm" class="form-select">
+                                    <option value="Linear Regression" selected>Linear Regression (R²: 98.1%)</option>
+                                    <option value="Gradient Boosting Regressor">Gradient Boosting Regressor (R²: 96.8%)</option>
+                                    <option value="Random Forest Regressor">Random Forest Regressor (R²: 94.3%)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Area -->
+                        <div class="form-group">
+                            <div class="group-label">
+                                <label for="area_sqm">Living Area (sqm)</label>
+                                <span class="range-val" id="area-val">120 m²</span>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="area_sqm" name="area_sqm" min="40" max="280" value="120" step="0.5">
+                                <div class="range-labels">
+                                    <span>40 m²</span>
+                                    <span>280 m²</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rooms Grid -->
+                        <div class="rooms-grid">
+                            <!-- Bedrooms -->
+                            <div class="form-group">
+                                <label>Bedrooms</label>
+                                <div class="btn-select-group" id="bedrooms-group">
+                                    <button type="button" class="btn-select" data-val="1">1</button>
+                                    <button type="button" class="btn-select" data-val="2">2</button>
+                                    <button type="button" class="btn-select active" data-val="3">3</button>
+                                    <button type="button" class="btn-select" data-val="4">4</button>
+                                    <button type="button" class="btn-select" data-val="5">5</button>
+                                </div>
+                                <input type="hidden" id="bedrooms" name="bedrooms" value="3">
+                            </div>
+                            
+                            <!-- Bathrooms -->
+                            <div class="form-group">
+                                <label>Bathrooms</label>
+                                <div class="btn-select-group" id="bathrooms-group">
+                                    <button type="button" class="btn-select" data-val="1">1</button>
+                                    <button type="button" class="btn-select active" data-val="2">2</button>
+                                    <button type="button" class="btn-select" data-val="3">3</button>
+                                    <button type="button" class="btn-select" data-val="4">4</button>
+                                </div>
+                                <input type="hidden" id="bathrooms" name="bathrooms" value="2">
+                            </div>
+                        </div>
+                        
+                        <!-- Eco Score -->
+                        <div class="form-group eco-group">
+                            <div class="group-label">
+                                <label for="eco_score">
+                                    <i class="fa-solid fa-leaf green-icon"></i> Sustainability Rating (Eco Score)
+                                </label>
+                                <span class="range-val eco-val" id="eco-val">75/100</span>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="eco_score" name="eco_score" min="10" max="100" value="75">
+                                <div class="range-labels">
+                                    <span>Low (10)</span>
+                                    <span>High Eco-Tech (100)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Green Space Distance -->
+                        <div class="form-group">
+                            <div class="group-label">
+                                <label for="green_space_dist_m">Distance to Green Spaces</label>
+                                <span class="range-val" id="green-dist-val">300 m</span>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="green_space_dist_m" name="green_space_dist_m" min="10" max="1500" value="300" step="10">
+                                <div class="range-labels">
+                                    <span>10 m (Nearby)</span>
+                                    <span>1.5 km</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- City Center Distance -->
+                        <div class="form-group">
+                            <div class="group-label">
+                                <label for="city_center_dist_km">Distance to City Center</label>
+                                <span class="range-val" id="city-dist-val">8.5 km</span>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="city_center_dist_km" name="city_center_dist_km" min="0.5" max="30" value="8.5" step="0.5">
+                                <div class="range-labels">
+                                    <span>0.5 km</span>
+                                    <span>30 km</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Year Built -->
+                        <div class="form-group">
+                            <div class="group-label">
+                                <label for="year_built">Year Built</label>
+                                <span class="range-val" id="year-val">2015</span>
+                            </div>
+                            <div class="range-container">
+                                <input type="range" id="year_built" name="year_built" min="1980" max="2026" value="2015">
+                                <div class="range-labels">
+                                    <span>1980</span>
+                                    <span>2026</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <i class="fa-solid fa-calculator"></i> Calculate House Value
+                        </button>
+                    </form>
+                </section>
+                
+                <!-- Column 2: Results & Interactive Visualizer -->
+                 <section class="card results-card">
+                    <!-- Top section: Output Display -->
+                    <div class="prediction-display">
+                        <div class="valuation-box">
+                            <span class="valuation-title">Estimated Property Value</span>
+                            <div class="price-container">
+                                <span class="currency">$</span>
+                                <span class="price-value" id="price-output">---,---</span>
+                            </div>
+                            <div class="price-compare-sub" id="comparison-sub">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span id="comparison-text">Click Calculate to value property</span>
+                            </div>
+                        </div>
+                        
+                        <div class="badge-box" id="eco-badge-card" style="background: hsl(220, 15%, 55%);">
+                            <span class="badge-title">Eco Rating</span>
+                            <div class="badge-value" id="eco-badge-val">-</div>
+                            <div class="badge-desc" id="eco-badge-desc">Awaiting Calculation</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Middle section: Interactive SVG Visualizer -->
+                    <div class="visualizer-container">
+                        <div class="visualizer-header">
+                            <i class="fa-solid fa-home"></i>
+                            <h4>Interactive Property Visualizer</h4>
+                        </div>
+                        <div class="visualizer-canvas" id="visualizer-canvas">
+                            <!-- Interactive House SVG -->
+                            <svg id="house-svg" viewBox="0 0 400 300" width="100%" height="100%">
+                                <!-- Sky/Nature Background -->
+                                <defs>
+                                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#E2F1F8" />
+                                        <stop offset="100%" stop-color="#FFFFFF" />
+                                    </linearGradient>
+                                    <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#A5D6A7" />
+                                        <stop offset="100%" stop-color="#66BB6A" />
+                                    </linearGradient>
+                                    <linearGradient id="houseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#F5F5F5" />
+                                        <stop offset="100%" stop-color="#E0E0E0" />
+                                    </linearGradient>
+                                    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#37474F" />
+                                        <stop offset="100%" stop-color="#263238" />
+                                    </linearGradient>
+                                    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+                                        <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#1b5e20" flood-opacity="0.1" />
+                                    </filter>
+                                </defs>
+                                
+                                <!-- Background canvas -->
+                                <rect x="5" y="5" width="390" height="290" rx="12" fill="url(#skyGrad)" />
+                                
+                                <!-- Ground / Grass -->
+                                <path d="M 5 210 Q 200 200 395 210 L 395 295 L 5 295 Z" fill="url(#grassGrad)" />
+                                
+                                <!-- Mountains / Sun (background details) -->
+                                <circle id="sun-element" cx="320" cy="70" r="22" fill="#FFE082" opacity="0.8" />
+                                <circle cx="320" cy="70" r="16" fill="#FFD54F" />
+                                
+                                <!-- Eco Elements: Trees (Left side) -->
+                                <g id="trees-group" filter="url(#shadow)">
+                                    <!-- Tree 1 -->
+                                    <rect x="55" y="150" width="8" height="60" rx="3" fill="#8D6E63" />
+                                    <circle cx="59" cy="140" r="25" fill="#4CAF50" opacity="0.9" />
+                                    <circle cx="70" cy="145" r="20" fill="#388E3C" opacity="0.8" />
+                                    <circle cx="50" cy="145" r="18" fill="#2E7D32" opacity="0.8" />
+                                    
+                                    <!-- Tree 2 (Conditional size/opacity based on eco/distance) -->
+                                    <g id="extra-tree" opacity="0.6">
+                                        <rect x="25" y="170" width="6" height="40" rx="2" fill="#8D6E63" />
+                                        <circle cx="28" cy="165" r="18" fill="#81C784" />
+                                        <circle cx="35" cy="168" r="14" fill="#4CAF50" />
+                                    </g>
+                                </g>
+                                
+                                <!-- The House Structure -->
+                                <g id="house-structure" filter="url(#shadow)">
+                                    <!-- Main Body -->
+                                    <rect id="house-body" x="120" y="120" width="160" height="90" rx="3" fill="url(#houseGrad)" stroke="#CFD8DC" stroke-width="1" />
+                                    
+                                    <!-- Second Floor (Optional / Scaled via width/height JS) -->
+                                    
+                                    <!-- Roof -->
+                                    <polygon id="house-roof" points="105,120 200,50 295,120" fill="url(#roofGrad)" />
+                                    
+                                    <!-- Eco Element: Solar Panels on Roof -->
+                                    <g id="solar-panels" opacity="0">
+                                        <!-- Solar panel frames -->
+                                        <polygon points="135,110 190,70 190,110" fill="#1A237E" stroke="#E0E0E0" stroke-width="1.5" />
+                                        <polygon points="210,110 210,70 265,110" fill="#1A237E" stroke="#E0E0E0" stroke-width="1.5" />
+                                        <!-- Panel grid lines -->
+                                        <line x1="155" y1="95" x2="155" y2="110" stroke="#ECEFF1" stroke-width="1" />
+                                        <line x1="172" y1="83" x2="172" y2="110" stroke="#ECEFF1" stroke-width="1" />
+                                        <line x1="228" y1="110" x2="228" y2="83" stroke="#ECEFF1" stroke-width="1" />
+                                        <line x1="245" y1="110" x2="245" y2="95" stroke="#ECEFF1" stroke-width="1" />
+                                    </g>
+                                    
+                                    <!-- Door -->
+                                    <rect id="house-door" x="185" y="160" width="30" height="50" rx="2" fill="#795548" />
+                                    <circle cx="210" cy="185" r="2.5" fill="#FFD54F" />
+                                    
+                                    <!-- Windows (scaled in count based on area/rooms) -->
+                                    <g id="windows-group">
+                                        <!-- Window Left -->
+                                        <rect class="house-window" x="140" y="145" width="28" height="28" rx="3" fill="#E0F7FA" stroke="#90A4AE" stroke-width="2" />
+                                        <line x1="154" y1="145" x2="154" y2="173" stroke="#90A4AE" stroke-width="1.5" />
+                                        <line x1="140" y1="159" x2="168" y2="159" stroke="#90A4AE" stroke-width="1.5" />
+                                        
+                                        <!-- Window Right -->
+                                        <rect class="house-window" x="232" y="145" width="28" height="28" rx="3" fill="#E0F7FA" stroke="#90A4AE" stroke-width="2" />
+                                        <line x1="246" y1="145" x2="246" y2="173" stroke="#90A4AE" stroke-width="1.5" />
+                                        <line x1="232" y1="159" x2="260" y2="159" stroke="#90A4AE" stroke-width="1.5" />
+                                    </g>
+                                </g>
+                                
+                                <!-- Eco Element: Wind Turbine -->
+                                <g id="wind-turbine" opacity="0">
+                                    <line x1="330" y1="210" x2="330" y2="120" stroke="#78909C" stroke-width="3" />
+                                    <circle cx="330" cy="120" r="5" fill="#546E7A" />
+                                    <g id="turbine-blades">
+                                        <path d="M 330 120 Q 330 80 327 80 L 333 80 Z" fill="#CFD8DC" />
+                                        <path d="M 330 120 Q 365 135 365 141 L 362 135 Z" fill="#CFD8DC" />
+                                        <path d="M 330 120 Q 295 135 295 141 L 298 135 Z" fill="#CFD8DC" />
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Bottom Section: AI Insights Dashboard (Slide in or block) -->
+            <section class="card stats-card" id="stats-section">
+                <div class="card-header">
+                    <i class="fa-solid fa-chart-bar"></i>
+                    <h3>Behind the Scenes: AI Model Insights</h3>
+                </div>
+                
+                <div class="stats-grid">
+                    <!-- Stat 1: Algorithm Details -->
+                    <div class="stat-box">
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>ML Algorithm</h4>
+                            <span id="model-name">--</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 2: Dataset Size -->
+                    <div class="stat-box">
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Training Dataset</h4>
+                            <span id="dataset-size">-- houses</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Stat 3: MAE -->
+                    <div class="stat-box">
+                        <div class="stat-icon-container">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4>Avg. Error (MAE)</h4>
+                            <span id="mae-score">$--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h4>Feature Importance Analysis</h4>
+                    <p class="chart-subtitle">This analysis shows how much influence each property feature has on the final predicted price according to the trained AI model.</p>
+                    
+                    <div class="feature-importance-list" id="importance-list">
+                        <!-- Populated dynamically via JS -->
+                        <div class="loading-spinner">Loading AI features...</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

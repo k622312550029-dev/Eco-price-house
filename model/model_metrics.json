@@ -1,0 +1,49 @@
+{
+    "dataset_size": 1500,
+    "average_price": 468869.8,
+    "Linear Regression": {
+        "algorithm_name": "Linear Regression",
+        "r2_score": 0.9814,
+        "mae": 16382.26,
+        "rmse": 20504.55,
+        "feature_importances": {
+            "area_sqm": 0.43695269180838503,
+            "bedrooms": 0.07363479213814929,
+            "bathrooms": 0.07539371813092946,
+            "eco_score": 0.1378563634872287,
+            "green_space_dist_m": 0.0533505188989801,
+            "city_center_dist_km": 0.16453832713176011,
+            "year_built": 0.05827358840456742
+        }
+    },
+    "Random Forest Regressor": {
+        "algorithm_name": "Random Forest Regressor",
+        "r2_score": 0.9434,
+        "mae": 27958.14,
+        "rmse": 35735.49,
+        "feature_importances": {
+            "area_sqm": 0.7317007460945322,
+            "bedrooms": 0.022645895208296383,
+            "bathrooms": 0.02332722172978664,
+            "eco_score": 0.08122426017872425,
+            "green_space_dist_m": 0.014183208520698796,
+            "city_center_dist_km": 0.111462388819908,
+            "year_built": 0.015456279448053774
+        }
+    },
+    "Gradient Boosting Regressor": {
+        "algorithm_name": "Gradient Boosting Regressor",
+        "r2_score": 0.9676,
+        "mae": 21736.4,
+        "rmse": 27047.5,
+        "feature_importances": {
+            "area_sqm": 0.7329415024374095,
+            "bedrooms": 0.026973847137637477,
+            "bathrooms": 0.03129508550186107,
+            "eco_score": 0.07897215811504797,
+            "green_space_dist_m": 0.009382053008296422,
+            "city_center_dist_km": 0.1073380388617679,
+            "year_built": 0.013097314937979722
+        }
+    }
+}
